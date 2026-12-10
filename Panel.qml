@@ -1495,7 +1495,7 @@ Panel {
 
     screen: barWindow ? barWindow.screen : null
     // The editor draws its own tiles.
-    visible: emptyTiles.length > 0 && monitor !== null && editor.mode === "" && !dropRemap.remapping
+    visible: emptyTiles.length > 0 && monitor !== null && editor.mode === ""
     color: "transparent"
     anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
@@ -1503,13 +1503,6 @@ Panel {
     WlrLayershell.namespace: "quilt-drop-areas"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     mask: Region { regions: dropRegions.instances }
-
-    // Hyprland leaves a mapped layer where it was when its monitor moves
-    // (undocking, say); this maps it again in the monitor's new place.
-    ScreenMoveRemap {
-      id: dropRemap
-      window: dropLayer
-    }
 
     FileView {
       path: dropLayer.entry ? root.fileFor(dropLayer.key) : ""
@@ -1635,7 +1628,7 @@ Panel {
     }
 
     screen: dropLayer.screen
-    visible: tile !== null && monitor !== null && editor.mode === "" && !remapping && !tileRemap.remapping
+    visible: tile !== null && monitor !== null && editor.mode === "" && !remapping
     color: "transparent"
     anchors { top: true; left: true }
     margins {
@@ -1648,11 +1641,6 @@ Panel {
     WlrLayershell.layer: WlrLayer.Bottom
     WlrLayershell.namespace: "quilt-picked-tile"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand
-
-    ScreenMoveRemap {
-      id: tileRemap
-      window: tileFocus
-    }
 
     Item {
       id: keys
@@ -1789,7 +1777,7 @@ Panel {
     readonly property var floats: windows.filter(function(w) { return w.floating })
 
     screen: dropLayer.screen
-    visible: labelled.length > 0 && editor.mode === "" && !labelRemap.remapping
+    visible: labelled.length > 0 && editor.mode === ""
     color: "transparent"
     anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
@@ -1798,11 +1786,6 @@ Panel {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     // Clicks go through to the windows.
     mask: Region {}
-
-    ScreenMoveRemap {
-      id: labelRemap
-      window: labelLayer
-    }
 
     Repeater {
       model: labelLayer.labelled
